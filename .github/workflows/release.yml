@@ -48,7 +48,7 @@ jobs:
           Copy-Item "PROMPT_AI_THEM_BAI_HAT.txt" "$pkgDir\"
 
           $zipPath = "release_pkg\DeltaForceHarmonica-$tag-Windows.zip"
-          Compress-Archive -Path $pkgDir -DestinationPath $zipPath -Force
+          python -c "import zipfile, pathlib; z = zipfile.ZipFile(r'$zipPath', 'w', zipfile.ZIP_DEFLATED, compresslevel=9); [z.write(p, f'DeltaForceHarmonica/{p.name}') for p in pathlib.Path(r'$pkgDir').iterdir()]; z.close()"
 
           $notes = @(
             "## 🇻🇳 Tiếng Việt — Bản phát hành $tag",
