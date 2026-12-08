@@ -1,159 +1,154 @@
 # Delta Force Harmonica Auto Player
 
-[English](#english) | [Tiếng Việt](#tiếng-việt)
+[![Latest Release](https://img.shields.io/github/v/release/huuhoa44/Delta-Force-Harmonica-Auto-Player?label=Releases&color=brightgreen)](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6)](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](DeltaForceHarmonica.py)
+[![Credit](https://img.shields.io/badge/Credit-huuhoa43-orange)](https://github.com/huuhoa44)
 
----
+[🇻🇳 Tiếng Việt](#tiếng-việt) | [🇬🇧 English](#english) | [📦 Tải bản chạy ngay / Releases](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)
 
-<a id="english"></a>
-# EN English
-
-**Credit:** huuhoa43
-
-An automated tool to play the harmonica in *Delta Force* with zero-drift MIDI timing, smooth mouse-modifier holding, Alt-Tab safety stop, hot-reloadable configuration, and 1-step `.mid` file import.
-
-## 1. Included Files
-- **DeltaForceHarmonica.exe**: The packaged executable (if provided in Releases, or built via `build_exe.bat`).
-- **config.json**: Configuration file for settings, hotkeys, key mapping, and the song playlist.
-- **DeltaForceHarmonica.py**: The single-file Python source code.
-- **PROMPT_AI_THEM_BAI_HAT.txt**: A ready-to-use prompt to ask AI to convert sheet music/audio/MIDI into song JSON.
-- **requirements.txt** & **build_exe.bat**: Dependencies list and 1-click PyInstaller build script (with `--uac-admin`).
-- **README.md**: This documentation.
-
-> **Note:** Keep the EXE (or `.py` script) and `config.json` in the same folder. Extract the ZIP archive before running; do not run the EXE directly from inside a ZIP preview window.
-
-## 2. How to Run
-### Option A — Run the EXE (Recommended for players)
-1. Extract all files into a folder, e.g., `Desktop\DeltaForceHarmonica`.
-2. Ensure `DeltaForceHarmonica.exe` and `config.json` are next to each other.
-3. Run `DeltaForceHarmonica.exe` (as **Administrator** so inputs reach the game).
-4. Open *Delta Force* and switch to the in-game Harmonica input interface.
-5. Use the hotkeys below to browse and play songs.
-
-### Option B — Run from Python source
-```bash
-python -m pip install -r requirements.txt
-python DeltaForceHarmonica.py
-```
-
-## 3. In-Game Usage & Hotkeys
-- Keep the bot running, switch focus into *Delta Force* (harmonica UI), then press Play:
-  - **F6**: Previous song.
-  - **F7**: Next song.
-  - **F8**: Play / Stop the current song (automatically reloads `config.json` if you edited and saved it!).
-  - **F9**: Exit the program.
-- **Alt-Tab Safety Guard (`stop_on_focus_change`):** Enabled by default. If you `Alt+Tab` out of the game while a song is playing, the bot immediately stops and releases all mouse/keyboard buttons within ~10 ms so it never fires weapons or types into Discord/browsers.
-
-## 4. Adding New Songs
-### Method 1 — Drag & Drop a `.mid` / `.midi` File (Fastest, 1 second!)
-- Drag one or more `.mid` / `.midi` files directly onto `DeltaForceHarmonica.exe` (or run `python DeltaForceHarmonica.py your_song.mid`).
-- The built-in MIDI parser reads the exact tempo map, extracts the melody line, auto-transposes it into the 3-octave harmonica range, and saves the new song straight into `config.json`!
-
-### Method 2 — Ask AI or Edit `config.json` Manually
-1. Open `PROMPT_AI_THEM_BAI_HAT.txt`, copy the prompt, and send it to an AI along with your sheet music, MIDI, or audio.
-2. Paste the returned song entry inside the `"songs"` object in `config.json` and save as **UTF-8**.
-3. Press **F8** (or **F6/F7**) — the bot hot-reloads `config.json` automatically without restarting!
-
-**Event format:**
-```json
-["5", 0.25, 0.0, ["MIDDLE"]]
-```
-- `"5"`: Note `"1"`–`"8"` from `note_map`, or `"REST"` for silence (`"REST"` must use `[]`).
-- `0.25`: Hold duration in seconds.
-- `0.0`: Gap duration after the note in seconds.
-- `["MIDDLE"]`: Mouse modifiers held (`"LEFT"` = -1 octave, `"MIDDLE"` = +1 semitone, `"RIGHT"` = +1 octave; combinable e.g. `["LEFT", "MIDDLE"]`).
-
-## 5. Configuration Reference (`config.json`)
-- `settings.speed_multiplier`: `1.00` = original speed; `1.10` = 10% faster; `0.90` = 10% slower.
-- `settings.startup_delay_seconds`: Countdown (seconds) after pressing Play before the first note starts.
-- `settings.pydirectinput_pause_seconds`: Internal pause per `pydirectinput` call (default `0.001`).
-- `settings.failsafe`: Enable/disable `pydirectinput` corner failsafe.
-- `settings.clear_console`: Clear console screen when refreshing status.
-- `settings.stop_on_focus_change`: Automatically stop playback if window focus changes (`true` by default).
-- `settings.game_window_keyword`: Optional window title filter (e.g. `"Delta Force"`) if you want playback restricted strictly to a matching window title.
-- `hotkeys`: Customize `prev_song` (optional, default `F6`), `next_song`, `play_pause`, and `exit`. Supports `F1`–`F12`, `ESC`, `SPACE`, `ENTER`, `TAB`, or a single printable character.
-
-## 6. Troubleshooting
-- **Bot runs but doesn't press keys in-game:** Run the bot as **Administrator** (the console displays a warning if Admin privileges are missing), verify you are in the harmonica interface, and keep focus on the game window before `startup_delay_seconds` finishes.
-- **Invalid `config.json`:** The console stays open and shows the exact line/column or event number causing the error. Fix the missing comma/quote or delete `config.json` to let the bot recreate the default file.
-
-## 7. Credits
-Created and arranged by **huuhoa43**.
-*This is a fan-made tool, not affiliated with, sponsored by, or endorsed by Delta Force.*
-
----
 ---
 
 <a id="tiếng-việt"></a>
 # 🇻🇳 Tiếng Việt
 
-**Credit:** huuhoa43
+**Tác giả / Credit:** `huuhoa43`
 
-Công cụ tự động thổi kèn Harmonica trong game *Delta Force* — chuẩn nhịp MIDI không trôi thời gian, giữ chuột mượt giữa các nốt, tự dừng an toàn khi `Alt+Tab`, tự nạp lại `config.json` nóng và hỗ trợ kéo-thả trực tiếp file `.mid`.
+Công cụ tự động thổi kèn Harmonica trong *Delta Force* với bộ đếm nhịp MIDI không trôi thời gian, giữ nút chuột liền mạch giữa các nốt, tự động ngắt trong ~10 ms khi `Alt+Tab` ra ngoài game, tự nạp nóng `config.json` và hỗ trợ kéo-thả trực tiếp file `.mid`.
 
-## 1. Các file trong dự án
-- **DeltaForceHarmonica.exe**: File chạy trực tiếp (nếu tải từ bản đóng gói hoặc tự build bằng `build_exe.bat`).
-- **config.json**: Cấu hình tốc độ, hotkey, ánh xạ phím/chuột và danh sách bài nhạc.
-- **DeltaForceHarmonica.py**: Mã nguồn Python gọn trong 1 file duy nhất.
-- **PROMPT_AI_THEM_BAI_HAT.txt**: Prompt mẫu đầy đủ bảng cao độ bán âm để nhờ AI chuyển bản nhạc sang JSON.
-- **requirements.txt** & **build_exe.bat**: Danh sách thư viện và script đóng gói `.exe` 1-click (tích hợp sẵn `--uac-admin`).
-- **README.md**: Tài liệu hướng dẫn này.
+## 📦 Tải bản chạy ngay tại [Releases] (Không cần cài Python)
 
-> **Lưu ý:** Luôn đặt file EXE (hoặc `.py`) và `config.json` nằm cạnh nhau trong cùng một thư mục. Hãy giải nén file ZIP trước khi chạy, không mở trực tiếp bên trong cửa sổ xem trước ZIP.
+> 👉 **Truy cập trang tải chính thức:** **[GitHub Releases — Bản mới nhất](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)**
 
-## 2. Cách chạy chương trình
-### Cách A — Chạy file EXE (Khuyến nghị)
-1. Giải nén bộ file vào một thư mục (ví dụ `Desktop\DeltaForceHarmonica`).
-2. Mở `DeltaForceHarmonica.exe` bằng quyền **Administrator** (nếu build bằng `build_exe.bat`, Windows sẽ tự hỏi quyền Admin khi mở).
-3. Mở *Delta Force* và vào giao diện cầm kèn Harmonica.
-4. Dùng các phím tắt ở mục 3 để chọn bài và phát nhạc.
+1. Mở mục **[Releases](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)** ở khung bên phải trang GitHub (hoặc bấm vào link trên).
+2. Tại phần **Assets**, tải gói **`DeltaForceHarmonica-v1.1.0-Windows.zip`**.
+3. **Giải nén** toàn bộ thư mục ra máy (ví dụ `Desktop\DeltaForceHarmonica` — giữ `DeltaForceHarmonica.exe` và `config.json` nằm cạnh nhau, không chạy trực tiếp bên trong cửa sổ xem trước file ZIP).
+4. Mở **`DeltaForceHarmonica.exe`** (bản đóng gói đã gắn sẵn cờ `--uac-admin` nên Windows sẽ tự hỏi quyền **Administrator** để gửi phím vào game).
+5. Vào *Delta Force* → mở giao diện cầm kèn Harmonica → bấm **F8** để thưởng thức!
 
-### Cách B — Chạy từ mã nguồn Python
+---
+
+## 🗂️ Cấu trúc từng file trong dự án
+
+| Tên file / Thư mục | Dành cho ai | Chức năng cụ thể |
+| :--- | :--- | :--- |
+| **[Releases (.zip / .exe)](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases)** | Người chơi | Bộ chạy sẵn trên Windows, tải về giải nén là dùng ngay không cần cài đặt Python. |
+| `config.json` | Người chơi | Chứa danh sách bài nhạc, phím tắt (`F6`–`F9`), tốc độ phát và ánh xạ phím kèn (`1..8` → `z..,`). |
+| `PROMPT_AI_THEM_BAI_HAT.txt` | Người chơi | Prompt kèm bảng cao độ 38 bán âm chuẩn của kèn để nhờ ChatGPT/Gemini/Claude chuyển sheet/nhạc sang JSON. |
+| `DeltaForceHarmonica.py` | Người sửa code | Toàn bộ mã nguồn gọn trong 1 file: bộ phát nhạc chống trôi nhịp, khóa bảo vệ Alt-Tab và bộ giải mã `.mid`. |
+| `requirements.txt` | Người chạy `.py` | Khai báo 2 thư viện điều khiển phím/chuột (`pydirectinput`, `pynput`) khi chạy từ mã nguồn Python. |
+| `build_exe.bat` | Người đóng gói | Script 1-click biên dịch `DeltaForceHarmonica.exe` (tích hợp UAC Admin) và đóng gói file `.zip` phát hành. |
+| `tests/test_harmonica.py` | Người phát triển | Bộ 6 bài kiểm thử tự động kiểm tra parser MIDI, nhả chuột an toàn, bảo vệ Alt-Tab và cấu hình JSON. |
+| `.github/workflows/release.yml` | Hệ thống CI/CD | Tự động chạy kiểm thử, biên dịch `.exe` sạch trên máy chủ GitHub và đăng lên mục **Releases** khi gắn tag mới. |
+
+---
+
+## 🎮 Phím tắt & Cơ chế an toàn trong game
+
+| Phím mặc định | Tác dụng | Ghi chú thực tế |
+| :---: | :--- | :--- |
+| **F6** | Lùi về bài trước | Xoay vòng ngược danh sách bài hát trong `config.json`. |
+| **F7** | Chuyển sang bài kế tiếp | Xoay vòng xuôi danh sách bài hát; tự dừng bài đang phát nếu có. |
+| **F8** | Phát / Dừng bài hiện tại | Tự động nạp lại `config.json` nếu bạn vừa chỉnh sửa và lưu file! |
+| **F9** | Thoát chương trình | Ngắt phát ngay lập tức, nhả toàn bộ phím/chuột và đóng bot. |
+
+- **Bảo vệ chống bắn nhầm khi `Alt+Tab` (`stop_on_focus_change: true`):** Ngay khi bạn `Alt+Tab` ra khỏi cửa sổ game (sang Discord, trình duyệt, Desktop...), bot tự ngắt và nhả sạch chuột trái/phải trong vòng **~10 ms**. Ngoài ra, nếu hết thời gian đếm ngược mà bạn vẫn đang để chuột ở chính cửa sổ CMD của bot, bot sẽ tự hủy phát chứ không tự gõ phím bậy.
+- **Giữ chuột thông minh & tách nốt lặp:** Các đoạn giữ `MIDDLE` (+1 bán âm) hoặc `LEFT`/`RIGHT` (±1 quãng tám) xuyên suốt nhiều nốt được giữ chuột liền mạch như người chơi thật; các nốt trùng phím liền kề (`gap = 0`) tự động có khoảng nhả `14 ms` để game ở 60 FPS không gộp 2 nốt thành 1.
+
+---
+
+## 🎵 2 cách thêm bài nhạc mới
+
+### Cách 1 — Kéo-thả trực tiếp file `.mid` / `.midi` (1 giây, chính xác tuyệt đối)
+- Tải file MIDI của bài hát bạn thích trên mạng về máy.
+- **Kéo file `.mid` thả thẳng đè lên biểu tượng `DeltaForceHarmonica.exe`** (hoặc gõ lệnh `python DeltaForceHarmonica.py ten_bai.mid`).
+- Bot tự đọc toàn bộ bản đồ nhịp (tempo map), lọc bỏ kênh trống, trích giai điệu chính, tự dịch quãng tám vào đúng tầm 3 quãng tám của kèn Harmonica và chèn bài mới vào cuối `config.json`!
+
+### Cách 2 — Dùng Prompt AI hoặc tự biên tập trong `config.json`
+1. Sao chép nội dung file `PROMPT_AI_THEM_BAI_HAT.txt` gửi cho AI kèm sheet nhạc, file MIDI hoặc bản thu rõ nét.
+2. Mở `config.json` bằng Notepad / VS Code, dán bài mới vào bên trong mục `"songs": { ... }` và lưu chuẩn **UTF-8**.
+3. Không cần tắt bot — quay lại game bấm **F8** (hoặc **F6/F7**), bot sẽ tự nhận bài mới ngay lập tức.
+
+**Định dạng mỗi nốt (event):**
+```json
+["5", 0.25, 0.0, ["MIDDLE"]]
+```
+- `"5"`: Nốt `"1"`–`"8"` (ứng với `C, D, E, F, G, A, B, C5`) hoặc `"REST"` để nghỉ lặng (`"REST"` luôn đi với `[]`).
+- `0.25`: Thời gian giữ phím (`hold`, tính bằng giây).
+- `0.0`: Khoảng nghỉ sau khi nhả phím (`gap`, tính bằng giây).
+- `["MIDDLE"]`: Modifier chuột giữ kèm (`"LEFT"` = hạ 1 quãng tám, `"MIDDLE"` = thăng 1 bán âm, `"RIGHT"` = tăng 1 quãng tám; gộp được như `["LEFT", "MIDDLE"]`).
+
+---
+
+## ⚙️ Tham chiếu cấu hình `config.json`
+
+- `settings.speed_multiplier`: Tốc độ phát (`1.0` = chuẩn gốc, `1.15` = nhanh hơn 15%, `0.85` = chậm hơn 15%).
+- `settings.startup_delay_seconds`: Thời gian đếm ngược (giây) sau khi bấm `F8` để kịp chuẩn bị trước nốt đầu tiên.
+- `settings.stop_on_focus_change`: Tự dừng phát khi chuyển sang cửa sổ khác (`true` mặc định).
+- `settings.game_window_keyword`: Từ khóa tiêu đề cửa sổ tùy chọn (ví dụ `"Delta Force"`) nếu muốn khóa cứng chỉ phát khi cửa sổ khớp tên.
+- `settings.pydirectinput_pause_seconds`: Độ trễ nội bộ mỗi lệnh `SendInput` (mặc định `0.001`).
+- `hotkeys`: Đổi phím `prev_song`, `next_song`, `play_pause`, `exit` (`F1`–`F12`, `ESC`, `SPACE`, `ENTER`, `TAB` hoặc 1 ký tự đơn, không trùng nhau).
+
+---
+
+## 📋 Lịch sử phiên bản (Release Changelog)
+
+### `v1.1.0`
+- **Sửa lỗi nhịp & âm thanh:** Khử trôi nhịp tích lũy ở các bản nhạc dài >500 nốt (không còn mất khoảng nghỉ `gap`), giữ modifier chuột liên tục qua chuỗi nốt cùng cao độ biến âm, và tách sườn nhả phím `14 ms` cho nốt lặp cùng phím.
+- **An toàn & Tiện dụng:** Thêm khóa bảo vệ `Alt+Tab` (`stop_on_focus_change`), chặn tự gõ vào cửa sổ console của bot, cảnh báo thiếu quyền Admin, giữ cửa sổ mở khi JSON lỗi để đọc rõ số dòng/cột, tự nạp nóng `config.json`, và thêm phím **F6** lùi bài.
+- **Nhập MIDI & Đóng gói:** Tích hợp bộ chuyển đổi `.mid`/`.midi` trực tiếp không cần thư viện ngoài; tự động hóa đóng gói `.exe` + `.zip` lên **GitHub Releases**.
+
+---
+---
+
+<a id="english"></a>
+# 🇬🇧 English
+
+**Author / Credit:** `huuhoa43`
+
+An automated Harmonica player for *Delta Force* featuring a zero-drift MIDI clock, continuous mouse-modifier holding, ~10 ms `Alt+Tab` focus-loss safety stop, live `config.json` hot-reloading, and drag-and-drop `.mid` song import.
+
+## 📦 Pre-built Download — [Releases] (No Python Needed)
+
+> 👉 **Official Download Page:** **[GitHub Releases — Latest Build](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)**
+
+1. Open the **[Releases](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases/latest)** section on the right sidebar of GitHub (or click the link above).
+2. Under **Assets**, download **`DeltaForceHarmonica-v1.1.0-Windows.zip`**.
+3. **Extract** the ZIP into a folder (e.g., `Desktop\DeltaForceHarmonica` — keep `DeltaForceHarmonica.exe` and `config.json` in the same folder; do not launch from inside a ZIP preview).
+4. Run **`DeltaForceHarmonica.exe`** (built with `--uac-admin`, so Windows automatically prompts for **Administrator** access required by the game).
+5. Open *Delta Force* → enter the in-game Harmonica UI → press **F8** to play!
+
+---
+
+## 🗂️ Repository File Guide
+
+| File / Folder | Audience | Specific Role |
+| :--- | :--- | :--- |
+| **[Releases (.zip / .exe)](https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player/releases)** | Players | Standalone Windows bundle — extract and run without installing Python. |
+| `config.json` | Players | Stores your song playlist, `F6`–`F9` hotkeys, playback speed, and key mappings (`1..8` → `z..,`). |
+| `PROMPT_AI_THEM_BAI_HAT.txt` | Players | Structured AI prompt with the full 38-semitone mapping table to convert sheet music/audio into JSON. |
+| `DeltaForceHarmonica.py` | Developers | Single-file Python source: zero-drift scheduler, Alt-Tab focus guard, and pure-stdlib `.mid` parser. |
+| `requirements.txt` | Python Users | Pins `pydirectinput` and `pynput` for running directly from Python source. |
+| `build_exe.bat` | Maintainers | One-click PyInstaller script producing the UAC-Admin `.exe` and release `.zip` archive. |
+| `tests/test_harmonica.py` | Developers | Automated unit tests covering MIDI tempo changes, focus-loss release, and schema validation. |
+| `.github/workflows/release.yml` | CI/CD | Automatically tests, compiles the Windows `.exe`, and publishes assets to **GitHub Releases** on tag push. |
+
+---
+
+## 🎮 Controls & Safety Features
+
+- **F6**: Previous song | **F7**: Next song | **F8**: Play / Stop (auto-reloads `config.json` if modified!) | **F9**: Exit.
+- **Alt-Tab Safety Guard (`stop_on_focus_change: true`):** Immediately halts playback and releases all mouse/keyboard buttons within ~10 ms if window focus leaves the game, preventing accidental weapon fire or typing into Discord.
+- **Drag-and-Drop `.mid` Import:** Drop any `.mid` / `.midi` file directly onto `DeltaForceHarmonica.exe` (or run `python DeltaForceHarmonica.py song.mid`) to extract the melody, auto-transpose into the 3-octave harmonica range, and save straight to `config.json`.
+
+### Run from Python Source
 ```bash
 python -m pip install -r requirements.txt
 python DeltaForceHarmonica.py
 ```
 
-## 3. Sử dụng trong game & Phím tắt
-- Để bot chạy nền, click vào cửa sổ *Delta Force* (giao diện kèn) rồi bấm phím tắt:
-  - **F6**: Lùi về bài trước.
-  - **F7**: Chuyển sang bài kế tiếp.
-  - **F8**: Phát / Dừng bài hiện tại (tự động nạp lại `config.json` nếu bạn vừa sửa và lưu file!).
-  - **F9**: Thoát chương trình.
-- **Bảo vệ chống bấm nhầm khi Alt-Tab (`stop_on_focus_change`):** Mặc định **BẬT**. Khi đang phát nhạc mà bạn `Alt+Tab` ra ngoài (sang Discord, trình duyệt, Desktop...), bot sẽ tự động dừng và nhả toàn bộ nút chuột/bàn phím trong ~10 ms để không bao giờ click nhầm hay xả đạn.
+---
 
-## 4. Thêm bài nhạc mới
-### Cách 1 — Kéo-thả trực tiếp file `.mid` / `.midi` (Nhanh nhất — 1 giây!)
-- Kéo một hoặc nhiều file `.mid` / `.midi` thả thẳng vào `DeltaForceHarmonica.exe` (hoặc chạy `python DeltaForceHarmonica.py ten_bai.mid`).
-- Chương trình tự động đọc tempo map chuẩn từ MIDI, tách giai điệu chính, tự dịch quãng tám vào đúng tầm 3 quãng tám của kèn Harmonica và lưu thẳng bài mới vào `config.json`!
-
-### Cách 2 — Nhờ AI tạo hoặc tự thêm vào `config.json`
-1. Mở file `PROMPT_AI_THEM_BAI_HAT.txt`, sao chép toàn bộ prompt gửi cho AI kèm sheet nhạc, MIDI hoặc nguồn âm thanh.
-2. Dán đoạn JSON bài mới vào bên trong mục `"songs"` của `config.json` và lưu chuẩn **UTF-8**.
-3. Bấm ngay **F8** (hoặc **F6/F7**) — bot sẽ tự nạp bài mới mà không cần tắt đi mở lại!
-
-**Cấu trúc mỗi event:**
-```json
-["5", 0.25, 0.0, ["MIDDLE"]]
-```
-- `"5"`: Số nốt `"1"`–`"8"` trong `note_map`, hoặc `"REST"` để nghỉ (`"REST"` bắt buộc đi với `[]`).
-- `0.25`: Thời gian giữ nốt (`hold`, giây).
-- `0.0`: Khoảng nghỉ sau nốt (`gap`, giây).
-- `["MIDDLE"]`: Nút chuột giữ kèm (`"LEFT"` = hạ 1 quãng tám, `"MIDDLE"` = tăng 1 bán âm, `"RIGHT"` = tăng 1 quãng tám; có thể gộp như `["LEFT", "MIDDLE"]`).
-
-## 5. Giải thích các trường trong `config.json`
-- `settings.speed_multiplier`: `1.00` = tốc độ gốc; `1.10` = nhanh hơn 10%; `0.90` = chậm hơn 10%.
-- `settings.startup_delay_seconds`: Số giây chờ sau khi bấm `F8` trước khi thổi nốt đầu tiên.
-- `settings.pydirectinput_pause_seconds`: Độ trễ nhỏ giữa mỗi lệnh `pydirectinput` (mặc định `0.001`).
-- `settings.failsafe`: Bật/tắt failsafe góc màn hình của `pydirectinput`.
-- `settings.clear_console`: Xóa màn hình console khi làm mới bảng trạng thái.
-- `settings.stop_on_focus_change`: Tự dừng phát khi chuyển sang cửa sổ khác (`true` mặc định).
-- `settings.game_window_keyword`: Từ khóa tên cửa sổ tùy chọn (ví dụ `"Delta Force"`) nếu bạn muốn khóa cứng chỉ cho phép phát trong cửa sổ game.
-- `hotkeys`: Tùy chỉnh `prev_song` (mặc định `F6`), `next_song`, `play_pause` và `exit`. Hỗ trợ `F1`–`F12`, `ESC`, `SPACE`, `ENTER`, `TAB` hoặc 1 ký tự đơn.
-
-## 6. Xử lý sự cố thường gặp
-- **Bot chạy nhưng trong game không ăn phím:** Hãy chạy bot bằng quyền **Administrator** (trên màn hình bot sẽ hiện dòng cảnh báo nếu thiếu quyền Admin), kiểm tra đã mở giao diện kèn trong game và đã click vào cửa sổ game trước khi hết `startup_delay_seconds`.
-- **Lỗi cú pháp `config.json`:** Cửa sổ console sẽ giữ nguyên trên màn hình và chỉ rõ số dòng/cột hoặc số thứ tự event bị sai để bạn sửa lại (hoặc xóa `config.json` để bot tự khôi phục bản mặc định).
-
-## 7. Credit
+## Credits & Disclaimer
 Created and arranged by **huuhoa43**.
-*Đây là công cụ fan-made, không liên kết với và không được Delta Force bảo trợ/chứng thực.*
+*This is a fan-made project and is not affiliated with, sponsored by, or endorsed by Delta Force.*
