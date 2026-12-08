@@ -1,5 +1,5 @@
 {
-    "__help__": "File cấu hình của bot Harmonica. Sửa settings, hotkeys, note_map hoặc songs rồi lưu UTF-8 (bot tự nạp lại khi bấm phát/đổi bài, hoặc kéo-thả file .mid vào .exe để thêm nhạc). Mỗi event: [note, hold_seconds, gap_seconds, mouse_buttons]. REST tạo khoảng lặng.",
+    "__help__": "Cấu hình Delta Force Harmonica Auto Player (v1.1). Sửa settings, hotkeys, note_map hoặc songs rồi lưu UTF-8 (bấm F8/F6/F7 bot tự nạp lại ngay, hoặc kéo-thả file .mid vào .exe để thêm bài). Event: [note, hold_sec, gap_sec, mouse_buttons].",
     "schema_version": 1,
     "credit": "huuhoa43",
     "settings": {
