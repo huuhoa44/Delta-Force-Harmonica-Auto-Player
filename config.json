@@ -1,5 +1,5 @@
 {
-    "__help__": "Đây là file cấu hình của bot Harmonica. Sửa settings, hotkeys, note_map hoặc songs, lưu UTF-8 rồi mở lại chương trình. Mỗi event: [note, hold_seconds, gap_seconds, mouse_buttons]. REST tạo khoảng lặng.",
+    "__help__": "File cấu hình của bot Harmonica. Sửa settings, hotkeys, note_map hoặc songs rồi lưu UTF-8 (bot tự nạp lại khi bấm phát/đổi bài, hoặc kéo-thả file .mid vào .exe để thêm nhạc). Mỗi event: [note, hold_seconds, gap_seconds, mouse_buttons]. REST tạo khoảng lặng.",
     "schema_version": 1,
     "credit": "huuhoa43",
     "settings": {
@@ -7,11 +7,13 @@
         "startup_delay_seconds": 1.0,
         "pydirectinput_pause_seconds": 0.001,
         "failsafe": false,
-        "clear_console": true
+        "clear_console": true,
+        "stop_on_focus_change": true
     },
     "hotkeys": {
-        "play_pause": "F8",
+        "prev_song": "F6",
         "next_song": "F7",
+        "play_pause": "F8",
         "exit": "F9"
     },
     "note_map": {
