@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local release staging & Windows shell cache
+release_pkg/
+Thumbs.db
+Desktop.ini
