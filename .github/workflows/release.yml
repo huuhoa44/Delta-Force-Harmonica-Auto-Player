@@ -1,0 +1,96 @@
+name: Build & Publish Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag to publish (e.g. v1.1.0)"
+        required: true
+        default: "v1.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies & PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller -r requirements.txt
+
+      - name: Run automated unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build UAC-Admin standalone EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --uac-admin --name DeltaForceHarmonica DeltaForceHarmonica.py
+
+      - name: Stage release ZIP & bilingual Release Notes
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event.inputs.tag_name }}") { "${{ github.event.inputs.tag_name }}" } else { "${{ github.ref_name }}" }
+          $pkgDir = "release_pkg\DeltaForceHarmonica"
+          New-Item -ItemType Directory -Force -Path $pkgDir | Out-Null
+          Copy-Item "dist\DeltaForceHarmonica.exe" "$pkgDir\"
+          Copy-Item "config.json" "$pkgDir\"
+          Copy-Item "README.md" "$pkgDir\"
+          Copy-Item "PROMPT_AI_THEM_BAI_HAT.txt" "$pkgDir\"
+
+          $zipPath = "release_pkg\DeltaForceHarmonica-$tag-Windows.zip"
+          Compress-Archive -Path $pkgDir -DestinationPath $zipPath -Force
+
+          $notes = @(
+            "## 🇻🇳 Tiếng Việt — Bản phát hành $tag",
+            "",
+            "### 📦 Tải về & Sử dụng ngay (Không cần cài Python)",
+            "1. Tải file **``DeltaForceHarmonica-$tag-Windows.zip``** ở mục **Assets** bên dưới.",
+            "2. Giải nén ra một thư mục (đảm bảo ``DeltaForceHarmonica.exe`` và ``config.json`` nằm cạnh nhau).",
+            "3. Mở ``DeltaForceHarmonica.exe`` (tự động xin quyền **Administrator**), vào giao diện kèn Harmonica trong *Delta Force* và bấm **F8** để phát!",
+            "",
+            "### ✨ Điểm mới nổi bật",
+            "- **Chuẩn nhịp MIDI không trôi:** Khử triệt để độ trễ tích lũy của ``SendInput``, giữ nguyên 100% khoảng nghỉ ``gap`` ở bài dài và tự tách nhịp ~14 ms cho nốt lặp cùng phím.",
+            "- **Giữ chuột mượt mà:** Giữ nguyên ``LEFT`` / ``MIDDLE`` / ``RIGHT`` xuyên suốt chuỗi nốt cùng quãng/bán âm thay vì nhấp-nhả chuột ở từng nốt.",
+            "- **Bảo vệ Alt-Tab (10 ms):** Tự động dừng phát và nhả toàn bộ chuột/phím ngay khi chuyển ra khỏi cửa sổ game để tránh bắn nhầm hoặc gõ nhầm vào Discord.",
+            "- **Kéo-thả trực tiếp file ``.mid``:** Kéo file ``.mid`` / ``.midi`` thả thẳng lên ``DeltaForceHarmonica.exe`` để tự tách giai điệu, dịch quãng tám và lưu vào ``config.json``.",
+            "- **Tiện ích mới:** Phím **F6** lùi bài, tự nạp lại ``config.json`` nóng khi bấm **F8/F6/F7** (không cần tắt mở lại ``.exe``), và giữ cửa sổ thông báo chi tiết nếu file JSON bị sai dấu phẩy.",
+            "",
+            "---",
+            "",
+            "## 🇬🇧 English — Release $tag",
+            "",
+            "### 📦 Quick Start (No Python Required)",
+            "1. Download **``DeltaForceHarmonica-$tag-Windows.zip``** under **Assets** below.",
+            "2. Extract the folder (keep ``DeltaForceHarmonica.exe`` and ``config.json`` side by side).",
+            "3. Launch ``DeltaForceHarmonica.exe`` (prompts for **Administrator** automatically), open the Harmonica UI in *Delta Force*, and press **F8** to play!",
+            "",
+            "### ✨ Highlights",
+            "- **Zero-Drift MIDI Timing:** Eliminates cumulative ``SendInput`` drift, preserves rest gaps on 500+ note songs, and adds 14 ms retrigger articulation for repeated keys.",
+            "- **Stateful Mouse Modifiers:** Holds shared ``LEFT`` / ``MIDDLE`` / ``RIGHT`` modifiers continuously across consecutive notes.",
+            "- **Alt-Tab Safety Guard:** Stops playback and releases all inputs within ~10 ms if window focus changes.",
+            "- **1-Step ``.mid`` Drag & Drop:** Drop any ``.mid`` / ``.midi`` file onto ``DeltaForceHarmonica.exe`` to auto-transpose and import it directly into ``config.json``.",
+            "- **Hot-Reload & F6 Previous Song:** Edit ``config.json`` and press **F8/F6/F7** to reload on the fly without restarting."
+          ) -join "`n"
+          Set-Content -Path "release_pkg\RELEASE_NOTES.md" -Value $notes -Encoding UTF8
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
+          name: "Delta Force Harmonica Auto Player ${{ github.event.inputs.tag_name || github.ref_name }}"
+          body_path: release_pkg/RELEASE_NOTES.md
+          files: |
+            release_pkg/DeltaForceHarmonica-*-Windows.zip
+            dist/DeltaForceHarmonica.exe
+          draft: false
+          prerelease: false
