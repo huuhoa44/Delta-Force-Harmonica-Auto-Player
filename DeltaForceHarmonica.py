@@ -44,6 +44,26 @@ _MAX_OFFSET = 25
 _RETRIGGER_GAP_SECONDS = 0.014
 
 
+def configure_utf8_console():
+    """Force UTF-8 codepage on Windows consoles so Vietnamese/CJK song titles never crash print()."""
+    if os.name == "nt":
+        try:
+            ctypes.windll.kernel32.SetConsoleOutputCP(65001)
+            ctypes.windll.kernel32.SetConsoleCP(65001)
+            ctypes.windll.kernel32.SetConsoleTitleW(f"{APP_NAME} v{APP_VERSION} | Credit: {CREDIT}")
+        except Exception:
+            pass
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
+configure_utf8_console()
+
+
 def pause_before_exit():
     """Keep the console window open on fatal startup errors when double-clicked."""
     if getattr(sys, "frozen", False) or (sys.stdin is not None and sys.stdin.isatty()):
