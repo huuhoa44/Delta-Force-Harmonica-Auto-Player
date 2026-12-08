@@ -1,5 +1,81 @@
-PROMPT CHUYỂN NHẠC SANG JSON CHO DELTA FORCE HARMONICA AUTO PLAYER (v1.1)
-Credit project: huuhoa43 | Repo: https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player
+========================================================================
+[EN] AI SONG CONVERSION PROMPT — DELTA FORCE HARMONICA AUTO PLAYER (v1.1)
+Credit: huuhoa43 | Repo: https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player
+(Vietnamese version below / Bản Tiếng Việt ở phía dưới)
+========================================================================
+
+You are an assistant converting musical scores into JSON event arrays for
+Delta Force Harmonica Auto Player. I will provide a MIDI file, sheet music /
+numbered notation, or an audio/video recording. Rely strictly on the source
+I provide — do NOT invent filler notes.
+
+REQUIRED EVENT SCHEMA
+Every event MUST be a 4-element JSON array:
+["note", hold_seconds, gap_seconds, ["MOUSE_BUTTON"]]
+
+- note: string "1" through "8" from note_map, or "REST" for silence.
+- hold_seconds: note hold duration in seconds (number >= 0).
+- gap_seconds: silence after the event in seconds (number >= 0).
+- mouse_buttons: empty array [] or modifiers from "LEFT", "MIDDLE", "RIGHT"
+  (combinable, e.g. ["LEFT", "MIDDLE"]).
+- Any "REST" event MUST use [] for mouse_buttons.
+
+DEFAULT KEY MAPPING & 38-SEMITONE PITCH TABLE (RELATIVE TO MIDDLE C4 = 0)
+Keyboard keys (C-Major diatonic degrees — middle octave):
+- "1" -> z  ( 0 semitones = C )
+- "2" -> x  (+2 semitones = D )
+- "3" -> c  (+4 semitones = E )
+- "4" -> v  (+5 semitones = F )
+- "5" -> b  (+7 semitones = G )
+- "6" -> n  (+9 semitones = A )
+- "7" -> m  (+11 semitones = B)
+- "8" -> ,  (+12 semitones = C5, upper octave tonic)
+
+Mouse modifiers:
+- LEFT   -> -1 octave   (-12 semitones)
+- MIDDLE -> +1 semitone (sharp / accidental)
+- RIGHT  -> +1 octave   (+12 semitones)
+
+Full chromatic coverage (-12 to +25 semitones, >3 octaves):
+- Low octave (-12..-1): "1".."7" with "LEFT" (add "MIDDLE" for sharps:
+  -12=["1",["LEFT"]], -11=["1",["LEFT","MIDDLE"]], ..., -1=["7",["LEFT"]]).
+- Middle octave (0..+11): "1".."7" (add "MIDDLE" for C#, D#, F#, G#, A#:
+  0=["1",[]], +1=["1",["MIDDLE"]], +2=["2",[]], +3=["2",["MIDDLE"]], +4=["3",[]],
+  +5=["4",[]], +6=["4",["MIDDLE"]], +7=["5",[]], +8=["5",["MIDDLE"]], +9=["6",[]],
+  +10=["6",["MIDDLE"]], +11=["7",[]]).
+- +12 and +13: prefer ["8", []] for +12 and ["8", ["MIDDLE"]] for +13 (avoids RIGHT).
+- High octave (+14..+25): "2".."8" with "RIGHT" (add "MIDDLE" for sharps).
+
+ANALYSIS RULES
+1) If a MIDI file is given, read ticks-per-beat, tempo-change meta events, and
+   note-on/note-off ticks. Compute exact timestamps from the piecewise tempo map.
+2) Base hold_seconds on note duration (truncate overlapping melody notes at the
+   next note's onset). Compute gap_seconds from current note-off to next note-on.
+   Never double-count silence in both hold and gap.
+3) For multi-track files, extract the main single-line melody (if chords occur on
+   the melody track, keep the highest skyline note). Ask if the melody track is ambiguous.
+4) Choose an octave shift (±12 semitones) that keeps all notes inside [-12, +25]
+   and centers most notes in [0..+12] while preserving the original key. Only use
+   non-octave transposition if the melody exceeds 3 octaves, and state the shift used.
+5) For audio/sheet images without MIDI, clearly state which timings are estimated.
+6) Preserve all repeated notes, rests, and full song structure without abridging.
+7) Validate before replying: valid JSON, exact 4 fields per event, note in "1".."8"
+   or "REST", non-negative numbers, valid mouse names, and [] on "REST".
+
+OUTPUT FORMAT
+- Return ONLY the JSON entry ready to paste inside the "songs" object of config.json:
+  "New Song Title": [
+    ["5", 0.25, 0.0, []],
+    ["6", 0.25, 0.0, ["MIDDLE"]],
+    ["REST", 0.5, 0.0, []]
+  ]
+- Do NOT include # comments, trailing commas, or full config.json replacements.
+
+
+========================================================================
+[VI] PROMPT CHUYỂN NHẠC SANG JSON — DELTA FORCE HARMONICA AUTO PLAYER (v1.1)
+Credit: huuhoa43 | Repo: https://github.com/huuhoa44/Delta-Force-Harmonica-Auto-Player
+========================================================================
 
 Bạn là trợ lý chuyển bản nhạc sang danh sách event JSON cho chương trình
 Delta Force Harmonica Auto Player. Tôi sẽ cung cấp file MIDI, bản sheet/notation,
@@ -18,12 +94,12 @@ Mỗi event phải là một mảng JSON có đúng 4 phần tử:
 
 MAPPING MẶC ĐỊNH & CAO ĐỘ BÁN ÂM (SEMITONE TÍNH TỪ CHỦ ÂM C4 = 0)
 Phím bàn phím (âm giai Đô trưởng - quãng giữa):
-- "1" -> z  (0 semitone  = C)
-- "2" -> x  (+2 semitone = D)
-- "3" -> c  (+4 semitone = E)
-- "4" -> v  (+5 semitone = F)
-- "5" -> b  (+7 semitone = G)
-- "6" -> n  (+9 semitone = A)
+- "1" -> z  ( 0 semitone  = C)
+- "2" -> x  (+2 semitone  = D)
+- "3" -> c  (+4 semitone  = E)
+- "4" -> v  (+5 semitone  = F)
+- "5" -> b  (+7 semitone  = G)
+- "6" -> n  (+9 semitone  = A)
 - "7" -> m  (+11 semitone = B)
 - "8" -> ,  (+12 semitone = C quãng trên)
 
@@ -66,8 +142,7 @@ YÊU CẦU PHÂN TÍCH
    REST không kèm chuột.
 
 ĐỊNH DẠNG ĐẦU RA
-- Chỉ trả về phần JSON snippet để chèn vào object "songs" của config.json.
-- Bao gồm tên bài và toàn bộ danh sách event, ví dụ:
+- Chỉ trả về phần JSON snippet để chèn vào object "songs" của config.json:
   "Tên bài mới": [
     ["5", 0.25, 0.0, []],
     ["6", 0.25, 0.0, ["MIDDLE"]],
@@ -75,6 +150,3 @@ YÊU CẦU PHÂN TÍCH
   ]
 - Không dùng dấu #, comment, trailing comma, Markdown fence hoặc chú giải bên trong
   snippet JSON, vì JSON không hỗ trợ comment.
-- Không thay thế toàn bộ config.json; chỉ tạo entry cho bài mới.
-- Nếu không thể phân tích nguồn được cung cấp, hãy nói rõ cần thêm file/dữ liệu nào,
-  không tự tạo một bản nhạc giả như thể là bản chính xác.
