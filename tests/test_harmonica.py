@@ -118,6 +118,7 @@ class HarmonicaTests(unittest.TestCase):
 
     def test_embedded_default_config_matches_repo_config(self):
         self.assertTrue(app.RELEASE_URL.endswith("/releases"))
+        app.configure_utf8_console()
         embedded_raw = zlib.decompress(base64.b64decode(app._DEFAULT_CONFIG_B64)).decode("utf-8")
         embedded_json = json.loads(embedded_raw)
         self.assertEqual(embedded_json, self.repo_cfg)
