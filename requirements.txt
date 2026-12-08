@@ -1,2 +1,4 @@
+# Runtime dependencies for Delta Force Harmonica Auto Player
+# Install with: python -m pip install -r requirements.txt
 pydirectinput>=1.0.4
 pynput>=1.7.7
