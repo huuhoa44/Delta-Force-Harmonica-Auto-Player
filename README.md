@@ -65,7 +65,6 @@ python DeltaForceHarmonica.py
 | `requirements.txt` | **Python Users** | Declares `pydirectinput` and `pynput` runtime packages when running from `.py` source. |
 | `build_exe.bat` | **Maintainers** | One-click PyInstaller build script producing the UAC-Admin `.exe` and release `.zip` bundle. |
 | `tests/test_harmonica.py` | **Developers** | Automated 6-test suite verifying MIDI tempo changes, focus-loss release, hotkeys, and JSON validation. |
-| `.github/workflows/release.yml` | **CI / CD** | GitHub Actions workflow that runs tests, compiles the Windows `.exe`, and publishes tagged **Releases**. |
 
 ---
 
@@ -238,7 +237,6 @@ python DeltaForceHarmonica.py
 | `requirements.txt` | **Người chạy `.py`** | Khai báo 2 thư viện `pydirectinput` và `pynput` khi chạy từ mã nguồn Python. |
 | `build_exe.bat` | **Người đóng gói** | Script 1-click biên dịch `DeltaForceHarmonica.exe` (gắn UAC Admin) và nén gói `.zip` phát hành. |
 | `tests/test_harmonica.py` | **Người phát triển** | Bộ 6 bài kiểm thử tự động kiểm tra đổi nhịp MIDI, nhả chuột an toàn, bảo vệ Alt-Tab và validate JSON. |
-| `.github/workflows/release.yml` | **Hệ thống CI/CD** | GitHub Actions tự kiểm thử, biên dịch `.exe` Windows và xuất bản lên **Releases** khi đẩy tag mới. |
 
 ---
 
