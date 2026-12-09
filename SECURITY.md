@@ -36,4 +36,4 @@ Công cụ này chạy cục bộ trên Windows và mô phỏng thao tác bàn p
 
 Nếu bạn phát hiện vấn đề bảo mật, hành vi không an toàn hoặc lỗi xử lý file/tiến trình:
 - Tạo **Issue** trên GitHub kèm cách tái hiện nếu là lỗi thông thường.
-- Nếu liên quan đến bảo mật nhạy cảm, hãy liên hệ trực tiếp với tác giả (`huuhoa44`) qua GitHub trước khi công khai chi tiết để có thời gian kiểm tra và xử lý.
+- Nếu liên quan đến bảo mật nhạy cảm, hãy liên hệ trực tiếp với tác giả (`huuhoa43`) qua GitHub trước khi công khai chi tiết để có thời gian kiểm tra và xử lý.
